@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>내 방 어지름 유형 테스트 · 1분 자가진단</title>
+<meta name="description" content="내 방은 왜 치워도 금방 어질러질까? 6문항으로 알아보는 내 방 어지름 유형과 오늘 딱 10분 처방전.">
+<!-- 링크 미리보기 (카톡·DM·인스타). Cloudflare 프로젝트 이름이 바뀌면 아래 주소 2곳도 같이 바꿔 주세요 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="다라니 | 사부작 자취일기">
+<meta property="og:title" content="내 방 어지름 유형 테스트 · 1분 자가진단">
+<meta property="og:description" content="치워도 금방 어질러지는 이유, 6문항이면 알 수 있어요. 오늘 딱 10분 처방전까지!">
+<meta property="og:url" content="https://darani-room-test.pages.dev/">
+<meta property="og:image" content="https://darani-room-test.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --bg:#f8f3eb;
+    --card:#fffcf7;
+    --ink:#2c231d;
+    --ink-soft:#5b4d42;
+    --muted:#8f8072;
+    --line:#eadfce;
+    --accent:#b56b45;
+    --accent-deep:#8e4e2d;
+    --accent-soft:#faece2;
+    --sage:#7c8f70;
+    --sage-soft:#eef2e8;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+    background:radial-gradient(700px 420px at 50% -10%, #fdf1e2 0%, rgba(253,241,226,0) 70%), var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;justify-content:center;
+    padding:20px 14px 40px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:min(440px,100%);display:flex;flex-direction:column;gap:14px}
+  .brand-top{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 4px;font-size:11.5px;color:var(--muted);font-weight:650;
+  }
+  .brand-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+    color:var(--ink-soft);
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 20px;box-shadow:0 18px 40px -28px rgba(70,45,25,.35);
+  }
+  .hidden{display:none !important}
+
+  /* 인트로 */
+  .hero-emoji{
+    width:58px;height:58px;border-radius:18px;background:var(--accent-soft);
+    display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:14px;
+  }
+  h1{font-size:24px;line-height:1.28;letter-spacing:-.02em;font-weight:800;margin-bottom:10px}
+  .intro-desc{font-size:14px;line-height:1.65;color:var(--ink-soft);margin-bottom:18px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+  .tag{
+    font-size:11.5px;font-weight:650;padding:5px 10px;border-radius:999px;
+    background:#f4ece0;color:var(--ink-soft);
+  }
+  .btn-primary{
+    width:100%;padding:14px 18px;border:0;border-radius:15px;cursor:pointer;
+    background:linear-gradient(180deg,#be7650,#a35b37);color:#fff9f2;
+    font-size:15px;font-weight:750;letter-spacing:-.01em;
+    box-shadow:0 12px 24px -14px rgba(140,75,40,.85);
+    transition:transform .12s, filter .15s;
+  }
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-primary:hover{filter:brightness(1.03)}
+
+  /* 질문 */
+  .prog-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .prog-bar{flex:1;height:6px;border-radius:999px;background:#efe5d7;overflow:hidden}
+  .prog-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#cd8c65,#a85e3a);transition:width .25s ease}
+  .prog-txt{font-size:11.5px;font-weight:700;color:var(--accent-deep);white-space:nowrap}
+  .q-title{font-size:18.5px;line-height:1.4;font-weight:800;letter-spacing:-.015em;margin-bottom:16px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{
+    width:100%;text-align:left;padding:13px 14px;border-radius:14px;
+    background:#fcf8f1;border:1.5px solid #eadfce;color:var(--ink);
+    font-size:13.5px;line-height:1.45;font-weight:600;cursor:pointer;
+    transition:border-color .15s, background .15s, transform .1s;
+  }
+  .opt:hover{border-color:#d1b79b;background:#fff}
+  .opt:active{transform:scale(.99)}
+  .back-btn{
+    margin-top:14px;background:none;border:0;color:var(--muted);font-size:12px;
+    font-weight:650;cursor:pointer;padding:4px 2px;
+  }
+
+  /* 결과 */
+  .res-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);
+    font-size:11.5px;font-weight:750;margin-bottom:10px;
+  }
+  .res-emoji{font-size:38px;display:block;margin-bottom:6px}
+  .res-title{font-size:23px;font-weight:850;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px}
+  .res-sub{font-size:13.5px;line-height:1.6;color:var(--ink-soft);margin-bottom:16px}
+  .rx-box{
+    background:var(--sage-soft);border:1px solid #dbe4cf;border-radius:16px;
+    padding:14px 15px;margin-bottom:14px;
+  }
+  .rx-box h2{font-size:12.5px;font-weight:800;color:#4f6145;margin-bottom:8px}
+  .rx-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .rx-list li{font-size:13px;line-height:1.5;color:#384431;padding-left:14px;position:relative}
+  .rx-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--sage);font-weight:800}
+
+  .cta-box{
+    background:linear-gradient(135deg,#fdf4e8,#f7e8d6);
+    border:1px solid #ead4bc;border-radius:16px;
+    padding:15px;margin-bottom:12px;text-align:center;
+  }
+  .cta-box p{font-size:12.5px;line-height:1.55;color:var(--ink-soft);margin-bottom:10px}
+  .cta-box b{color:var(--accent-deep)}
+  .btn-ig{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;padding:12px 16px;border-radius:13px;text-decoration:none;
+    background:#2c231d;color:#fff8f0;font-size:14px;font-weight:750;
+  }
+  .sub-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .btn-ghost{
+    padding:11px 12px;border-radius:13px;border:1px solid var(--line);
+    background:#fcf8f1;color:var(--ink-soft);font-size:12.5px;font-weight:700;cursor:pointer;
+  }
+  .card-preview{
+    display:block;width:100%;border-radius:16px;border:1px solid var(--line);
+    margin-bottom:8px;background:#f4ece0;aspect-ratio:9/16;object-fit:cover;
+  }
+  .card-hint{font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:10px;line-height:1.5}
+  .btn-share{
+    width:100%;padding:13px 16px;border:0;border-radius:13px;cursor:pointer;margin-bottom:8px;
+    background:linear-gradient(180deg,#be7650,#a35b37);color:#fff9f2;font-size:14px;font-weight:750;
+  }
+  .toast{
+    text-align:center;font-size:12px;color:var(--accent-deep);font-weight:700;
+    min-height:18px;margin-top:8px;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand-top">
+    <span class="brand-pill">🏠 다라니 | 사부작 자취일기 · 1분 자가진단</span>
+    <span>6문항</span>
+  </div>
+
+  <!-- 인트로 -->
+  <section class="card" id="viewIntro">
+    <div class="hero-emoji" aria-hidden="true">🧺</div>
+    <h1>내 방은 왜<br>치워도 금방 어질러질까?</h1>
+    <p class="intro-desc">의자 위 옷부터 서랍 속, 택배 박스까지. 6가지만 고르면 내 방 어지름 유형과 오늘 딱 10분 처방전을 알려드려요.</p>
+    <div class="tags">
+      <span class="tag">#1분자가진단</span>
+      <span class="tag">#방정리유형</span>
+      <span class="tag">#오늘10분루틴</span>
+    </div>
+    <button class="btn-primary" id="startBtn" type="button">테스트 시작하기</button>
+  </section>
+
+  <!-- 질문 -->
+  <section class="card hidden" id="viewQuiz">
+    <div class="prog-row">
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <span class="prog-txt" id="progTxt">1 / 6</span>
+    </div>
+    <h2 class="q-title" id="qTitle"></h2>
+    <div class="opts" id="optsWrap"></div>
+    <button class="back-btn hidden" id="backBtn" type="button">← 이전 질문</button>
+  </section>
+
+  <!-- 결과 -->
+  <section class="card hidden" id="viewResult">
+    <span class="res-badge">내 방 어지름 유형</span>
+    <span class="res-emoji" id="resEmoji"></span>
+    <h2 class="res-title" id="resTitle"></h2>
+    <p class="res-sub" id="resSub"></p>
+
+    <div class="rx-box">
+      <h2>🌿 오늘 딱 10분 처방전</h2>
+      <ul class="rx-list" id="rxList"></ul>
+    </div>
+
+    <div class="cta-box">
+      <p>이 유형에 딱 맞는 <b>수납템 &amp; 10분 정리 루틴</b>은<br>인스타그램에서 바로 이어서 볼 수 있어요.</p>
+      <a class="btn-ig" id="igLink" href="https://www.instagram.com/darani.zip/" target="_blank" rel="noopener noreferrer">📸 @darani.zip 구경하러 가기 ↗</a>
+    </div>
+
+    <img class="card-preview" id="cardImg" alt="내 방 어지름 유형 결과 카드">
+    <p class="card-hint">이미지를 길게 눌러서 저장할 수도 있어요</p>
+    <button class="btn-share" id="shareBtn" type="button">📤 결과 카드 저장·공유하기</button>
+
+    <div class="sub-actions">
+      <button class="btn-ghost" id="copyBtn" type="button">결과 문구 복사</button>
+      <button class="btn-ghost" id="retryBtn" type="button">다시 테스트하기</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var QUESTIONS = [
+    {
+      q: "외출하고 돌아와서 벗은 겉옷이나 니트, 보통 어디에 두나요?",
+      opts: [
+        { text: "일단 의자 등받이나 침대 한쪽에 올려둔다", type: "chair" },
+        { text: "바닥이나 가방 옆에 두고 주말에 몰아 치운다", type: "box" },
+        { text: "서랍·옷장 안에 욱여넣어서 겉보기엔 치워둔다", type: "drawer" },
+        { text: "걸 곳은 이미 꽉 차서 문고리나 행거 틈새에 건다", type: "max" },
+        { text: "벗자마자 바로 옷걸이나 빨래통 제자리에 넣는다", type: "tidy" }
+      ]
+    },
+    {
+      q: "택배가 도착했을 때 내 모습과 가장 가까운 건?",
+      opts: [
+        { text: "물건만 쏙 꺼내고 빈 박스는 현관 옆에 3일 이상 쌓아둔다", type: "box" },
+        { text: "일단 방 구석에 뜯지 않은 채로 모아뒀다 한꺼번에 연다", type: "max" },
+        { text: "비닐·영수증·사은품을 일단 가까운 서랍에 다 넣는다", type: "drawer" },
+        { text: "내용물만 꺼내 의자나 책상 위에 올려두고 박스는 나중에 접는다", type: "chair" },
+        { text: "뜯자마자 송장 떼고 박스 바로 접어서 분리수거함에 넣는다", type: "tidy" }
+      ]
+    },
+    {
+      q: "손님이 갑자기 20분 뒤에 온다고 하면 어떻게 하나요?",
+      opts: [
+        { text: "눈에 보이는 것들을 전부 서랍·수납함·침대 밑으로 숨긴다", type: "drawer" },
+        { text: "의자 위에 쌓인 옷부터 한꺼번에 안고 옷장에 쑤셔 넣는다", type: "chair" },
+        { text: "현관 택배 박스랑 바닥 짐부터 베란다·구석으로 몰아넣는다", type: "box" },
+        { text: "치우려다 '이건 버릴까 말까' 추억 여행하다 시간 다 간다", type: "max" },
+        { text: "평소에도 치워져 있어서 환기만 시키고 커피 내리면 끝이다", type: "tidy" }
+      ]
+    },
+    {
+      q: "내 방에서 가장 손대기 싫은 구역 1순위는?",
+      opts: [
+        { text: "열면 뭐가 쏟아질 것 같은 서랍·화장대 안쪽", type: "drawer" },
+        { text: "앉을 자리가 사라진 책상 의자와 침대 발치", type: "chair" },
+        { text: "빈 박스·쇼핑백·종이류가 쌓인 구석 자리", type: "box" },
+        { text: "버리자니 아깝고 두자니 좁은 선반·소품 코너", type: "max" },
+        { text: "딱히 어질러진 데가 없어서 가끔 가구 배치만 바꾼다", type: "tidy" }
+      ]
+    },
+    {
+      q: "물건을 잘 못 버리는 이유를 하나만 고른다면?",
+      opts: [
+        { text: "언젠가 한 번은 쓸 것 같아서 (사연 있는 애정템)", type: "max" },
+        { text: "서랍 안에 뭐가 있는지 기억이 안 나서 중복으로 또 산다", type: "drawer" },
+        { text: "내일 입을 옷, 내일 쓸 물건이라 치우면 오히려 불편해서", type: "chair" },
+        { text: "분리수거·정리할 타이밍을 놓쳐서 자꾸 미뤄진다", type: "box" },
+        { text: "필요 없는 건 미련 없이 바로 비우는 편이다", type: "tidy" }
+      ]
+    },
+    {
+      q: "청소하고 나서 가장 뿌듯한 순간은 언제인가요?",
+      opts: [
+        { text: "의자 등받이가 드디어 훤히 보일 때", type: "chair" },
+        { text: "서랍을 열었을 때 칸칸이 딱 맞아 보일 때", type: "drawer" },
+        { text: "현관·바닥에 걸리적거리는 박스가 하나도 없을 때", type: "box" },
+        { text: "안 쓰는 물건 한 봉지 비워내고 공간이 넓어졌을 때", type: "max" },
+        { text: "매일 자기 전 5분 리셋 끝내고 조용한 방을 볼 때", type: "tidy" }
+      ]
+    }
+  ];
+
+  var RESULTS = {
+    chair: {
+      emoji: "🪑",
+      title: "의자 위 옷 산더미형",
+      sub: "행거는 이미 꽉 찼고, 의자는 어느새 두 번째 옷장이 되어버린 타입! '내일 또 입을 거라' 치우기 애매한 옷들이 계속 쌓여요.",
+      rx: [
+        "의자 위 옷을 '다시 입을 옷 2벌'만 남기고 나머진 세탁바구니로 보내기",
+        "문 뒤 후크나 작은 바구니 1개를 '임시 옷 자리'로 정해두기",
+        "잠들기 전 3분, 의자 비우기 알람 맞춰두기"
+      ]
+    },
+    drawer: {
+      emoji: "🕳️",
+      title: "서랍 속 블랙홀형",
+      sub: "방 사진 찍으면 꽤 깔끔해 보이지만, 서랍이나 수납함 여는 순간 미지의 세계가 펼쳐지는 타입! 안 보여서 똑같은 물건을 또 사기도 해요.",
+      rx: [
+        "가장 자주 여는 서랍 1칸만 다 꺼내서 유통기한 지난 것 5개 버리기",
+        "가림막이나 불투명 박스 대신, 내용물 라벨 1줄만 붙여두기",
+        "카테고리별로 작은 다이소 트레이 2~3개로 칸 나누기"
+      ]
+    },
+    box: {
+      emoji: "📦",
+      title: "택배 박스 탑 쌓기형",
+      sub: "주문하고 뜯는 속도는 빛처럼 빠른데, 빈 박스랑 포장재 정리는 자꾸 '내일의 나'에게 미루는 타입! 바닥 면적이 줄어들수록 피곤해져요.",
+      rx: [
+        "현관 옆에 '박스 커터 + 끈'을 한 세트로 바로 손 닿는 곳에 두기",
+        "택배 뜯자마자 제품만 꺼내고 박스는 그 자리에서 바로 납작하게 접기",
+        "오늘 저녁 나가기 전, 현관 앞 박스 2개만 비우고 나오기"
+      ]
+    },
+    max: {
+      emoji: "🧸",
+      title: "맥시멀 애정템 수집가형",
+      sub: "물건 하나하나에 사연이 있고 '언젠가 쓸 것 같아서' 쉽게 못 놓아주는 타입! 취향은 확고한데 공간이 내 취향을 못 따라오고 있어요.",
+      rx: [
+        "'최근 6개월 동안 한 번도 손 안 댄 물건' 3개만 비움 상자에 넣기",
+        "수납장을 늘리기 전에, 선반 한 칸을 통째로 비워 여백 만들기",
+        "비슷한 소품은 1in-1out(하나 들이면 하나 비우기) 규칙 정하기"
+      ]
+    },
+    tidy: {
+      emoji: "✨",
+      title: "이미 제자리 고수형",
+      sub: "치우는 게 이미 습관이라 큰 어지러움 없이 깔끔하게 유지하는 타입! 이제는 비우기보다 '동선이 더 편한 수납'과 '방 분위기'에 집중할 단계예요.",
+      rx: [
+        "자주 쓰는 물건이 손에서 몇 걸음 걸리는지 체크하고 1동선 줄여보기",
+        "보이는 수납을 톤앤매너 맞는 린넨·우드 소재로 살짝 통일해 보기",
+        "계절 바뀔 때마다 10분만 투자해 안 입는 옷 2벌 점검하기"
+      ]
+    }
+  };
+
+  var idx = 0;
+  var answers = [];
+  var lastKey = "chair";
+  var orders = [];      // 문항별 보기 순서 (테스트 시작 때 한 번 섞고, 이전 질문으로 돌아가도 유지)
+  var cardBlob = null;  // 결과 카드 이미지
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function startQuiz() {
+    idx = 0;
+    answers = [];
+    orders = QUESTIONS.map(function (q) { return shuffle(q.opts); });
+  }
+
+  var viewIntro = document.getElementById("viewIntro");
+  var viewQuiz = document.getElementById("viewQuiz");
+  var viewResult = document.getElementById("viewResult");
+  var progFill = document.getElementById("progFill");
+  var progTxt = document.getElementById("progTxt");
+  var qTitle = document.getElementById("qTitle");
+  var optsWrap = document.getElementById("optsWrap");
+  var backBtn = document.getElementById("backBtn");
+  var toast = document.getElementById("toast");
+
+  function show(el) {
+    [viewIntro, viewQuiz, viewResult].forEach(function (v) { v.classList.add("hidden"); });
+    el.classList.remove("hidden");
+  }
+
+  function renderQ() {
+    var item = QUESTIONS[idx];
+    var pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
+    progFill.style.width = pct + "%";
+    progTxt.textContent = (idx + 1) + " / " + QUESTIONS.length;
+    qTitle.textContent = item.q;
+    backBtn.classList.toggle("hidden", idx === 0);
+    optsWrap.innerHTML = "";
+    orders[idx].forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.textContent = o.text;
+      b.addEventListener("click", function () {
+        answers[idx] = o.type;
+        if (idx + 1 < QUESTIONS.length) {
+          idx++;
+          renderQ();
+        } else {
+          showResult();
+        }
+      });
+      optsWrap.appendChild(b);
+    });
+  }
+
+  function showResult() {
+    var counts = { chair: 0, drawer: 0, box: 0, max: 0, tidy: 0 };
+    answers.forEach(function (k) { if (counts[k] !== undefined) { counts[k]++; } });
+    var maxVal = 0;
+    Object.keys(counts).forEach(function (k) { if (counts[k] > maxVal) { maxVal = counts[k]; } });
+    var tied = Object.keys(counts).filter(function (k) { return counts[k] === maxVal; });
+    // 동점이면 마지막 문항부터 거꾸로 보면서, 동점 유형 중 가장 나중에 고른 답을 결과로
+    var best = tied[0];
+    for (var i = answers.length - 1; i >= 0; i--) {
+      if (tied.indexOf(answers[i]) !== -1) { best = answers[i]; break; }
+    }
+    lastKey = best;
+    var r = RESULTS[best];
+    document.getElementById("resEmoji").textContent = r.emoji;
+    document.getElementById("resTitle").textContent = r.title;
+    document.getElementById("resSub").textContent = r.sub;
+    var rxList = document.getElementById("rxList");
+    rxList.innerHTML = "";
+    r.rx.forEach(function (line) {
+      var li = document.createElement("li");
+      li.textContent = line;
+      rxList.appendChild(li);
+    });
+    toast.textContent = "";
+    show(viewResult);
+    makeCard(r);
+  }
+
+  /* ---------- 결과 카드 (1080×1920, 스토리 비율) ---------- */
+  var FONT = '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif';
+
+  // 띄어쓰기 단위로 줄바꿈 (한 단어가 너무 길 때만 글자 단위로 자름)
+  function wrapLines(ctx, text, maxW) {
+    var words = text.split(" "), lines = [], line = "";
+    words.forEach(function (w) {
+      var test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width <= maxW) { line = test; return; }
+      if (line) { lines.push(line); }
+      if (ctx.measureText(w).width <= maxW) { line = w; return; }
+      line = "";
+      for (var i = 0; i < w.length; i++) {
+        if (ctx.measureText(line + w[i]).width > maxW && line) { lines.push(line); line = w[i]; }
+        else { line += w[i]; }
+      }
+    });
+    if (line) { lines.push(line); }
+    return lines;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function makeCard(r) {
+    var W = 1080, H = 1920;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var ctx = c.getContext("2d");
+
+    // 배경
+    ctx.fillStyle = "#f8f3eb"; ctx.fillRect(0, 0, W, H);
+    var g = ctx.createRadialGradient(W / 2, -100, 50, W / 2, -100, 900);
+    g.addColorStop(0, "#fdf1e2"); g.addColorStop(1, "rgba(253,241,226,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // 스토리 상·하단 UI에 가리지 않게 카드를 화면 가운데 영역에
+    var cx = 60, cw = W - 120, pad = 70;
+    var x = cx + pad, maxW = cw - pad * 2;
+    ctx.textBaseline = "top"; ctx.textAlign = "left";
+
+    // 1) 높이 먼저 계산
+    ctx.font = "800 76px " + FONT;  var titleL = wrapLines(ctx, r.title, maxW);
+    ctx.font = "500 38px " + FONT;  var subL = wrapLines(ctx, r.sub, maxW);
+    ctx.font = "500 36px " + FONT;
+    var rxL = r.rx.map(function (t) { return wrapLines(ctx, t, maxW - 136); });
+    var boxH = 116 + rxL.reduce(function (s, ls) { return s + ls.length * 54 + 22; }, 0);
+    var contentH = 64 + 46 + 140 + 20 + titleL.length * 96 + 20 + subL.length * 60 + 44 + boxH + 70 + 1 + 50 + 52 + 44;
+    var ch = contentH + pad * 2;
+    var cy = Math.max(230, (H - ch) / 2);
+
+    // 2) 그리기
+    ctx.fillStyle = "#8f8072"; ctx.font = "600 34px " + FONT; ctx.textAlign = "center";
+    ctx.fillText("다라니 | 사부작 자취일기", W / 2, cy - 76);
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = "#fffcf7"; roundRect(ctx, cx, cy, cw, ch, 56); ctx.fill();
+    ctx.strokeStyle = "#eadfce"; ctx.lineWidth = 3; ctx.stroke();
+
+    var y = cy + pad;
+    ctx.font = "700 32px " + FONT;
+    var bw = ctx.measureText("내 방 어지름 유형").width + 56;
+    ctx.fillStyle = "#faece2"; roundRect(ctx, x, y, bw, 64, 32); ctx.fill();
+    ctx.fillStyle = "#8e4e2d"; ctx.fillText("내 방 어지름 유형", x + 28, y + 15);
+    y += 64 + 46;
+
+    ctx.font = "120px " + FONT; ctx.fillStyle = "#2c231d";
+    ctx.fillText(r.emoji, x, y); y += 140 + 20;
+
+    ctx.font = "800 76px " + FONT;
+    titleL.forEach(function (l) { ctx.fillText(l, x, y); y += 96; });
+    y += 20;
+
+    ctx.font = "500 38px " + FONT; ctx.fillStyle = "#5b4d42";
+    subL.forEach(function (l) { ctx.fillText(l, x, y); y += 60; });
+    y += 44;
+
+    ctx.fillStyle = "#eef2e8"; roundRect(ctx, x, y, maxW, boxH, 36); ctx.fill();
+    ctx.strokeStyle = "#dbe4cf"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#4f6145"; ctx.font = "800 36px " + FONT;
+    ctx.fillText("🌿 오늘 딱 10분 처방전", x + 44, y + 40);
+    var ry = y + 108;
+    rxL.forEach(function (ls) {
+      ctx.fillStyle = "#7c8f70"; ctx.font = "800 36px " + FONT; ctx.fillText("✓", x + 44, ry);
+      ctx.fillStyle = "#384431"; ctx.font = "500 36px " + FONT;
+      ls.forEach(function (l) { ctx.fillText(l, x + 92, ry); ry += 54; });
+      ry += 22;
+    });
+    y += boxH + 70;
+
+    // 구분선 + 계정 표기 (카드 안쪽)
+    ctx.strokeStyle = "#eadfce"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + maxW, y); ctx.stroke();
+    y += 50;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#2c231d"; ctx.font = "800 44px " + FONT;
+    ctx.fillText("@darani.zip", W / 2, y); y += 52 + 8;
+    ctx.fillStyle = "#8f8072"; ctx.font = "600 30px " + FONT;
+    ctx.fillText("프로필 링크에서 1분 테스트 해보기", W / 2, y);
+
+    var img = document.getElementById("cardImg");
+    img.src = c.toDataURL("image/png");
+    cardBlob = null;
+    if (c.toBlob) { c.toBlob(function (b) { cardBlob = b; }, "image/png"); }
+  }
+
+  document.getElementById("shareBtn").addEventListener("click", function () {
+    var name = "darani-room-test-" + lastKey + ".png";
+    if (cardBlob && window.File && navigator.canShare) {
+      var file = new File([cardBlob], name, { type: "image/png" });
+      if (navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "내 방 어지름 유형" }).catch(function () {});
+        return;
+      }
+    }
+    // 공유 미지원(PC, 일부 인앱 브라우저) → 다운로드로 대체
+    var a = document.createElement("a");
+    a.href = document.getElementById("cardImg").src;
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    toast.textContent = "저장이 안 되면 위 이미지를 길게 눌러 저장해 주세요!";
+  });
+
+  document.getElementById("startBtn").addEventListener("click", function () {
+    startQuiz();
+    renderQ();
+    show(viewQuiz);
+  });
+
+  backBtn.addEventListener("click", function () {
+    if (idx > 0) { idx--; renderQ(); }
+  });
+
+  document.getElementById("retryBtn").addEventListener("click", function () {
+    startQuiz();
+    show(viewIntro);
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var r = RESULTS[lastKey];
+    var text = "내 방 어지름 유형은 [" + r.emoji + " " + r.title + "]!\n" + r.sub + "\n👉 @darani.zip 프로필 링크에서 1분 테스트 해보기";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast.textContent = "복사됐어요! 스토리에 바로 붙여넣기 해보세요.";
+      }).catch(function () {
+        toast.textContent = "브라우저에서 복사가 막혀 있어요. 화면을 캡처해 공유해 보세요!";
+      });
+    } else {
+      toast.textContent = "결과 화면을 캡처해서 스토리에 공유해 보세요!";
+    }
+  });
+})();
+</script>
+</body>
+</html>
