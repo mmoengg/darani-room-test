@@ -39,6 +39,7 @@
     display:flex;justify-content:center;
     padding:20px 14px 40px;
     -webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:break-word;
   }
   .wrap{width:min(440px,100%);display:flex;flex-direction:column;gap:14px}
   .brand-top{
@@ -133,15 +134,44 @@
     padding:11px 12px;border-radius:13px;border:1px solid var(--line);
     background:#fcf8f1;color:var(--ink-soft);font-size:12.5px;font-weight:700;cursor:pointer;
   }
-  .card-preview{
-    display:block;width:100%;border-radius:16px;border:1px solid var(--line);
-    margin-bottom:8px;background:#f4ece0;aspect-ratio:9/16;object-fit:cover;
+  .tip-line{
+    display:flex;gap:8px;align-items:flex-start;
+    background:#fcf8f1;border:1px dashed #e2d3bf;border-radius:14px;
+    padding:11px 13px;margin-bottom:14px;font-size:13px;line-height:1.55;color:var(--ink-soft);
   }
-  .card-hint{font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:10px;line-height:1.5}
+  .tip-line b{color:var(--accent-deep);white-space:nowrap}
   .btn-share{
     width:100%;padding:13px 16px;border:0;border-radius:13px;cursor:pointer;margin-bottom:8px;
     background:linear-gradient(180deg,#be7650,#a35b37);color:#fff9f2;font-size:14px;font-weight:750;
   }
+  /* 스토리 카드 바텀시트 */
+  .sheet-bg{
+    position:fixed;inset:0;background:rgba(44,35,29,.45);z-index:50;
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  .sheet{
+    width:min(440px,100%);max-height:92vh;overflow-y:auto;
+    background:var(--card);border-radius:24px 24px 0 0;
+    padding:10px 18px calc(18px + env(safe-area-inset-bottom));
+    animation:up .22s ease;
+  }
+  @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet-grip{width:40px;height:5px;border-radius:99px;background:#e2d6c6;margin:0 auto 12px}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .sheet-head h3{font-size:15px;font-weight:800}
+  .sheet-x{background:none;border:0;font-size:20px;color:var(--muted);cursor:pointer;padding:2px 6px}
+  .card-preview{
+    display:block;width:72%;margin:0 auto 12px;border-radius:14px;border:1px solid var(--line);
+    background:#f4ece0;aspect-ratio:9/16;object-fit:cover;
+    -webkit-touch-callout:default;user-select:auto;
+  }
+  .save-guide{
+    background:var(--accent-soft);color:var(--accent-deep);border-radius:14px;
+    padding:12px 14px;margin-bottom:10px;text-align:center;
+    font-size:14.5px;font-weight:800;line-height:1.5;
+  }
+  .save-guide small{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-top:2px}
+  .card-hint{font-size:11.5px;color:var(--muted);text-align:center;margin-top:2px;line-height:1.5}
   .toast{
     text-align:center;font-size:12px;color:var(--accent-deep);font-weight:700;
     min-height:18px;margin-top:8px;
@@ -185,6 +215,7 @@
     <span class="res-emoji" id="resEmoji"></span>
     <h2 class="res-title" id="resTitle"></h2>
     <p class="res-sub" id="resSub"></p>
+    <p class="tip-line"><b>💡 추천</b><span id="resTip"></span></p>
 
     <div class="rx-box">
       <h2>🌿 오늘 딱 10분 처방전</h2>
@@ -192,13 +223,11 @@
     </div>
 
     <div class="cta-box">
-      <p>이 유형에 딱 맞는 <b>수납템 &amp; 10분 정리 루틴</b>은<br>인스타그램에서 바로 이어서 볼 수 있어요.</p>
+      <p>작은 자취방을 <b>천천히 정돈해 가는 기록</b>은<br>인스타그램에서 이어서 볼 수 있어요.</p>
       <a class="btn-ig" id="igLink" href="https://www.instagram.com/darani.zip/" target="_blank" rel="noopener noreferrer">📸 @darani.zip 구경하러 가기 ↗</a>
     </div>
 
-    <img class="card-preview" id="cardImg" alt="내 방 어지름 유형 결과 카드">
-    <p class="card-hint">이미지를 길게 눌러서 저장할 수도 있어요</p>
-    <button class="btn-share" id="shareBtn" type="button">📤 결과 카드 저장·공유하기</button>
+    <button class="btn-share" id="openSheetBtn" type="button">📸 스토리용 결과 카드 만들기</button>
 
     <div class="sub-actions">
       <button class="btn-ghost" id="copyBtn" type="button">결과 문구 복사</button>
@@ -207,6 +236,26 @@
     <p class="toast" id="toast" role="status"></p>
   </section>
 </main>
+
+<div class="sheet-bg hidden" id="sheetBg">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h3 id="sheetTitle">스토리용 결과 카드</h3>
+      <button class="sheet-x" id="sheetClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <img class="card-preview" id="cardImg" alt="내 방 어지름 유형 결과 카드">
+    <!-- 인스타·카톡 인앱 브라우저: 다운로드가 막히는 경우가 많아 길게 눌러 저장을 메인으로 -->
+    <div class="save-guide hidden" id="inAppGuide">
+      👆 위 이미지를 꾹 눌러서 저장해 주세요
+      <small>저장한 이미지를 스토리에 올리고 @darani.zip을 태그해 주세요</small>
+    </div>
+    <div id="normalSave">
+      <button class="btn-share" id="shareBtn" type="button">📤 카드 저장·공유하기</button>
+      <p class="card-hint">안 되면 이미지를 길게 눌러서 저장할 수 있어요</p>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -278,6 +327,7 @@
       emoji: "🪑",
       title: "의자 위 옷 산더미형",
       sub: "행거는 이미 꽉 찼고, 의자는 어느새 두 번째 옷장이 되어버린 타입! '내일 또 입을 거라' 치우기 애매한 옷들이 계속 쌓여요.",
+      tip: "의자 옆에 뚜껑 없는 바구니 하나만 두면, 다시 입을 옷의 자리가 생겨요.",
       rx: [
         "의자 위 옷을 '다시 입을 옷 2벌'만 남기고 나머진 세탁바구니로 보내기",
         "문 뒤 후크나 작은 바구니 1개를 '임시 옷 자리'로 정해두기",
@@ -288,6 +338,7 @@
       emoji: "🕳️",
       title: "서랍 속 블랙홀형",
       sub: "방 사진 찍으면 꽤 깔끔해 보이지만, 서랍이나 수납함 여는 순간 미지의 세계가 펼쳐지는 타입! 안 보여서 똑같은 물건을 또 사기도 해요.",
+      tip: "투명하거나 앞이 트인 수납함으로 바꾸면, 안 보여서 또 사는 일이 줄어요.",
       rx: [
         "가장 자주 여는 서랍 1칸만 다 꺼내서 유통기한 지난 것 5개 버리기",
         "가림막이나 불투명 박스 대신, 내용물 라벨 1줄만 붙여두기",
@@ -298,6 +349,7 @@
       emoji: "📦",
       title: "택배 박스 탑 쌓기형",
       sub: "주문하고 뜯는 속도는 빛처럼 빠른데, 빈 박스랑 포장재 정리는 자꾸 '내일의 나'에게 미루는 타입! 바닥 면적이 줄어들수록 피곤해져요.",
+      tip: "현관에 커터칼 하나만 상비해 두면, 박스는 그 자리에서 접혀요.",
       rx: [
         "현관 옆에 '박스 커터 + 끈'을 한 세트로 바로 손 닿는 곳에 두기",
         "택배 뜯자마자 제품만 꺼내고 박스는 그 자리에서 바로 납작하게 접기",
@@ -308,6 +360,7 @@
       emoji: "🧸",
       title: "맥시멀 애정템 수집가형",
       sub: "물건 하나하나에 사연이 있고 '언젠가 쓸 것 같아서' 쉽게 못 놓아주는 타입! 취향은 확고한데 공간이 내 취향을 못 따라오고 있어요.",
+      tip: "아끼는 물건일수록 한 칸에 모아 두면, 쌓인 짐이 아니라 진열이 돼요.",
       rx: [
         "'최근 6개월 동안 한 번도 손 안 댄 물건' 3개만 비움 상자에 넣기",
         "수납장을 늘리기 전에, 선반 한 칸을 통째로 비워 여백 만들기",
@@ -318,6 +371,7 @@
       emoji: "✨",
       title: "이미 제자리 고수형",
       sub: "치우는 게 이미 습관이라 큰 어지러움 없이 깔끔하게 유지하는 타입! 이제는 비우기보다 '동선이 더 편한 수납'과 '방 분위기'에 집중할 단계예요.",
+      tip: "이제 수납보다 조명이에요. 스탠드 하나로 방 분위기가 가장 크게 바뀌어요.",
       rx: [
         "자주 쓰는 물건이 손에서 몇 걸음 걸리는지 체크하고 1동선 줄여보기",
         "보이는 수납을 톤앤매너 맞는 린넨·우드 소재로 살짝 통일해 보기",
@@ -404,6 +458,7 @@
     document.getElementById("resEmoji").textContent = r.emoji;
     document.getElementById("resTitle").textContent = r.title;
     document.getElementById("resSub").textContent = r.sub;
+    document.getElementById("resTip").textContent = r.tip;
     var rxList = document.getElementById("rxList");
     rxList.innerHTML = "";
     r.rx.forEach(function (line) {
@@ -528,6 +583,20 @@
     cardBlob = null;
     if (c.toBlob) { c.toBlob(function (b) { cardBlob = b; }, "image/png"); }
   }
+
+  // 인스타·페이스북·카톡 인앱 브라우저 감지
+  var IN_APP = /Instagram|FBAN|FBAV|KAKAOTALK/i.test(navigator.userAgent || "");
+  document.getElementById("inAppGuide").classList.toggle("hidden", !IN_APP);
+  document.getElementById("normalSave").classList.toggle("hidden", IN_APP);
+
+  var sheetBg = document.getElementById("sheetBg");
+  function closeSheet() { sheetBg.classList.add("hidden"); document.body.style.overflow = ""; }
+  document.getElementById("openSheetBtn").addEventListener("click", function () {
+    sheetBg.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  });
+  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+  sheetBg.addEventListener("click", function (e) { if (e.target === sheetBg) { closeSheet(); } });
 
   document.getElementById("shareBtn").addEventListener("click", function () {
     var name = "darani-room-test-" + lastKey + ".png";
